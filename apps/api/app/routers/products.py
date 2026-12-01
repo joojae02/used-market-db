@@ -15,6 +15,7 @@ from pydantic import BaseModel
 
 from ..auth import current_member, is_admin, optional_member
 from ..db import execute, fetch_all, fetch_one, get_db
+from ..validators import is_blank
 
 router = APIRouter(prefix="/products", tags=["products"])
 
@@ -109,7 +110,8 @@ def _save_images(conn, product_no: int, files: list[UploadFile]) -> None:
 
 
 def _validate(title: str, price: int, item_condition: str) -> None:
-    if not title.strip():
+    # 기존: if not title.strip():
+    if is_blank(title):
         raise HTTPException(422, "상품명을 입력하세요.")
     if len(title) > 100:
         raise HTTPException(422, "상품명은 100자 이하여야 합니다.")

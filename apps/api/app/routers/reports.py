@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from ..auth import current_member
 from ..db import execute, fetch_all, fetch_one, get_db
+from ..validators import NonBlank
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 
@@ -18,7 +19,8 @@ class ReportIn(BaseModel):
     target_type: Literal["상품게시글", "회원"]
     target_no: int
     reason_code: Literal[REASONS]  # type: ignore[valid-type]
-    content: str = Field(min_length=1, max_length=2000)
+    # 기존: content: str = Field(min_length=1, max_length=2000)
+    content: NonBlank = Field(min_length=1, max_length=2000)
 
 
 @router.get("/reasons")
