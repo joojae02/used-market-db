@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from ..auth import current_member, hash_password, issue_token, verify_password
 from ..db import execute, fetch_all, fetch_one, get_db
+from ..validators import NonBlank, NoWhitespace, TrimmedNonBlank
 
 router = APIRouter(tags=["members"])
 
@@ -19,14 +20,17 @@ PHONE_RE = re.compile(PHONE_PATTERN)
 
 
 class SignupIn(BaseModel):
-    name: str = Field(min_length=1, max_length=50)
-    nickname: str = Field(min_length=2, max_length=30)
+    # 기존: name: str = Field(min_length=1, max_length=50)
+    name: TrimmedNonBlank = Field(min_length=1, max_length=50)
+    # 기존: nickname: str = Field(min_length=2, max_length=30)
+    nickname: NoWhitespace = Field(min_length=2, max_length=30)
     phone: str = Field(pattern=PHONE_PATTERN)
     birth_date: date | None = None
     address: str | None = Field(None, max_length=200)
     # EmailStr 은 sample_data 의 @market.test 같은 예약 도메인을 거부해서 형식만 확인
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=100)
-    password: str = Field(min_length=4, max_length=100)
+    # 기존: password: str = Field(min_length=4, max_length=100)
+    password: NonBlank = Field(min_length=4, max_length=100)
 
 
 class LoginIn(BaseModel):

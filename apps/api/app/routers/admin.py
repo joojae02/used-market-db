@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from ..auth import ADMIN_ROLES, admin_member
 from ..db import execute, fetch_all, fetch_one, get_db
+from ..validators import NonBlank
 from .products import close_other_chats
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -17,13 +18,15 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 
 class SanctionIn(BaseModel):
     sanction_type: Literal["경고", "일시정지", "영구정지"]
-    reason: str = Field(min_length=1, max_length=500)
+    # 기존: reason: str = Field(min_length=1, max_length=500)
+    reason: NonBlank = Field(min_length=1, max_length=500)
     end_at: datetime | None = None
     report_no: int | None = None
 
 
 class ReleaseIn(BaseModel):
-    reason: str = Field(min_length=1, max_length=500)
+    # 기존: reason: str = Field(min_length=1, max_length=500)
+    reason: NonBlank = Field(min_length=1, max_length=500)
 
 
 class RoleIn(BaseModel):
@@ -32,13 +35,15 @@ class RoleIn(BaseModel):
 
 class ActionIn(BaseModel):
     action_type: Literal["블라인드", "삭제", "블라인드해제"]
-    reason: str = Field(min_length=1, max_length=500)
+    # 기존: reason: str = Field(min_length=1, max_length=500)
+    reason: NonBlank = Field(min_length=1, max_length=500)
     report_no: int | None = None
 
 
 class ProcessIn(BaseModel):
     result: Literal["조치완료", "조치없음", "반려"]
-    reason: str = Field(min_length=1, max_length=500)
+    # 기존: reason: str = Field(min_length=1, max_length=500)
+    reason: NonBlank = Field(min_length=1, max_length=500)
 
 
 def _db_error(e: pymysql.err.MySQLError) -> HTTPException:

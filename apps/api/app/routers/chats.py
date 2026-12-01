@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 from ..auth import current_member
 from ..db import execute, fetch_all, fetch_one, get_db
+from ..validators import NonBlank
 
 router = APIRouter(tags=["chats"])
 
@@ -12,7 +13,8 @@ FOLLOW_UP_DAYS = 30  # TRD-05 (기술서 TRD-04 ⑩) 거래 완료 후 1개월�
 
 
 class MessageIn(BaseModel):
-    content: str = Field(min_length=1, max_length=2000)
+    # 기존: content: str = Field(min_length=1, max_length=2000)
+    content: NonBlank = Field(min_length=1, max_length=2000)
 
 
 def _room_for(conn, room_no: int, member: dict) -> dict:
